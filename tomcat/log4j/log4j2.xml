@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="LOG_DIR">${sys:catalina.base}/logs</Property>
+        <Property name="PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t] %c.%M %m%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${PATTERN}" />
+        </Console>
+
+        <RollingFile name="Catalina" fileName="${LOG_DIR}/catalina.log"
+            filePattern="${LOG_DIR}/catalina.%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}" />
+            <CronTriggeringPolicy schedule="0 0 0 * * ?" />
+        </RollingFile>
+
+        <RollingFile name="Localhost" fileName="${LOG_DIR}/localhost.log"
+            filePattern="${LOG_DIR}/localhost.%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}" />
+            <CronTriggeringPolicy schedule="0 0 0 * * ?" />
+        </RollingFile>
+
+        <RollingFile name="AccessLog" fileName="${LOG_DIR}/access_log.log"
+            filePattern="${LOG_DIR}/access_log.%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="%m%n" />
+            <CronTriggeringPolicy schedule="0 0 0 * * ?" />
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- .handlers = 1catalina.org.apache.juli.AsyncFileHandler -->
+        <Logger name="org.apache.catalina" level="INFO" additivity="false">
+            <AppenderRef ref="Catalina" />
+            <AppenderRef ref="Console" />
+        </Logger>
+
+        <!-- org.apache.catalina.core.ContainerBase.[Catalina].[localhost].level = INFO -->
+        <!-- org.apache.catalina.core.ContainerBase.[Catalina].[localhost].handlers =
+        2localhost.org.apache.juli.AsyncFileHandler -->
+        <Logger name="org.apache.catalina.core.ContainerBase.[Catalina].[localhost]" level="INFO"
+            additivity="false">
+            <AppenderRef ref="Localhost" />
+        </Logger>
+
+        <Logger name="org.apache.catalina.valves.AccessLogValve" level="INFO" additivity="false">
+            <AppenderRef ref="AccessLog" />
+            <AppenderRef ref="Console" />
+        </Logger>
+
+        <Root level="INFO">
+            <AppenderRef ref="Catalina" />
+            <AppenderRef ref="Console" />
+        </Root>
+    </Loggers>
+</Configuration>
